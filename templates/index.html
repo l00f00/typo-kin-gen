@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Generatore Tipografia Cinetica</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <h1>Kin typo Gen</h1>
+        <p class="small">Inserisci un testo, scegli un effetto e premi "Genera" — anteprima a destra.</p>
+      </header>
+
+      <section class="layout">
+        <div class="panel controls">
+          <div class="tabs">
+            <button class="tab active" data-tab="presetsTab">Presets</button>
+            <button class="tab" data-tab="songsTab">Add/Modify Txt</button>
+          </div>
+          <div id="presetsTab" class="tab-content">
+            <div class="small">
+              <details open>
+                <summary><strong>Preset visivi</strong></summary>
+                <div class="presets" id="presets"></div>
+              </details>
+
+              <details style="margin-top:12px;" open>
+                <summary><strong>Canzoni</strong></summary>
+                <div id="songsList" class="presets" style="margin-top:8px"></div>
+              </details>
+            </div>
+          </div>
+
+          <div id="songsTab" class="tab-content hidden">
+            <div class="small">
+              <strong>Inserimento / Modifica Canzone</strong>
+              <div style="margin-top:12px">
+                <label for="songTitle">Titolo</label>
+                <input id="songTitle" type="text" style="width:100%;padding:8px;margin-top:6px;border-radius:6px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit">
+                <label for="songContent" style="margin-top:8px;display:block">Testo</label>
+                <textarea id="songContent" rows="10" style="width:100%;padding:8px;border-radius:6px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit;margin-top:6px"></textarea>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <button id="saveSong">Salva</button>
+                  <button id="newSong" class="ghost">Nuovo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Hidden manual input area (kept in DOM so JS continues to work) -->
+          <label for="inputText" class="label" style="display:none">Testo / Titolo</label>
+          <textarea id="inputText" placeholder="Inserisci qui il testo o incolla il testo della canzone..." rows="8" style="display:none"></textarea>
+
+          <div class="row">
+            <div style="flex:1">
+              <label for="effect">Effetto</label>
+              <select id="effect">
+                <option value="rotate3d">3D Rotate (profondità)</option>
+                <option value="flip3d">Flip 3D</option>
+                <option value="depth3d">Layered Depth</option>
+                <option value="wave">Wave</option>
+                <option value="scatter">Esplodi / Scatter</option>
+                <option value="typewriter">Typewriter + Glow</option>
+              </select>
+
+              <div class="small control-row">
+                <label for="duration">Durata</label>
+                <input id="duration" type="range" min="0.2" max="3" step="0.1" value="1">
+                <span id="durationVal">1.0s</span>
+              </div>
+              <div class="small control-row">
+                <label for="intensity">Intensità</label>
+                <input id="intensity" type="range" min="0.5" max="4" step="0.1" value="1">
+                <span id="intensityVal">1.0</span>
+              </div>
+              <div class="small control-row">
+                <label for="easing">Easing</label>
+                <select id="easing">
+                  <option value="ease">ease</option>
+                  <option value="ease-in-out" selected>ease-in-out</option>
+                  <option value="cubic-bezier(.2,.9,.3,1)">soft-pop</option>
+                  <option value="cubic-bezier(.4,0,.2,1)">snappy</option>
+                </select>
+              </div>
+                <div class="small control-row">
+                <label><input id="limitToggle" type="checkbox" checked> Limitare caratteri</label>
+                <input id="maxChars" type="number" min="10" max="5000" value="300" style="width:90px;margin-left:8px">
+              </div>
+              <div class="small control-row">
+                <label for="fontSelect">Carattere</label>
+                <select id="fontSelect">
+                  <option value="Inter, system-ui, Arial">Inter / System</option>
+                  <option value="Georgia, serif">Georgia (serif)</option>
+                  <option value="'Courier New', monospace">Courier New (monospace)</option>
+                  <option value="Playfair Display, serif">Playfair Display</option>
+                  <option value="Montserrat, sans-serif">Montserrat</option>
+                </select>
+              </div>
+                  <hr />
+                  <div class="small">
+                    <strong>Camera / 3D</strong>
+                    <div class="control-row">
+                      <label for="camPersp">Perspective</label>
+                      <input id="camPersp" type="range" min="200" max="2000" step="50" value="1000">
+                      <span id="camPerspVal">1000px</span>
+                    </div>
+                    <div class="control-row">
+                      <label for="camRX">Rotate X</label>
+                      <input id="camRX" type="range" min="-45" max="45" step="1" value="0">
+                      <span id="camRXVal">0°</span>
+                    </div>
+                    <div class="control-row">
+                      <label for="camRY">Rotate Y</label>
+                      <input id="camRY" type="range" min="-45" max="45" step="1" value="0">
+                      <span id="camRYVal">0°</span>
+                    </div>
+                  </div>
+
+                  <hr />
+                  <div class="small">
+                    <strong>Preset visivi</strong>
+                    <div class="presets" id="presets">
+                      <!-- thumbnails generated by JS -->
+                    </div>
+                  </div>
+            </div>
+
+          </div>
+
+          <!-- action buttons moved to bottom -->
+          <div style="margin-top:12px">
+            <div class="actions">
+              <button id="generate">Genera</button>
+              <button id="clearBtn" class="ghost">Pulisci</button>
+            </div>
+          </div>
+        
+        </div>
+
+        <div class="panel preview">
+          <div id="preview" class="preview-area">
+            <div class="placeholder">Anteprima: premi "Genera" per vedere l'effetto qui.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
