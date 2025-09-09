@@ -5,7 +5,7 @@ Istruzioni rapide per eseguire l'app Flask (Windows PowerShell):
 1. Apri il terminale e vai nella cartella del progetto:
 
 ```powershell
-cd C:\Users\luca.bartolo\Documents\pytest
+cd C:\Users\l00\Documents\pytest
 ```
 
 2. Attiva il venv e installa dipendenze (se non già fatto):
@@ -29,5 +29,5 @@ Note su roadmap a due iterazioni:
 
 ## run
 cmd
-cd C:\Users\luca.bartolo\Documents\pytest
+cd C:\Users\l00\Documents\pytest
 .\venv\Scripts\python.exe venv\app.py
