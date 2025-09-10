@@ -5,13 +5,11 @@ __pycache__/
 *.pyd
 *.pyc
 env/
-venv/
+
 ENV/
 env.bak/
-.venv/
 
 # SQLite DB
-presets.db
 
 # VSCode
 .vscode/
